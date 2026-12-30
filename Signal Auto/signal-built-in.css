@@ -1,0 +1,358 @@
+/* Firefox-owned pages with a deliberately limited set of Signal overrides. */
+@media not (forced-colors) {
+  @-moz-document url-prefix("about:firefoxview"), url("about:opentabs"),
+    url-prefix("about:preferences"), url-prefix("about:addons"), url("about:downloads"),
+    url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+    url("chrome://browser/content/sidebar/sidebar-history.html"),
+    url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+    url("chrome://browser/content/sidebar/sidebar-opentabs.html"),
+    url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+    url("chrome://browser/content/places/historySidebar.xhtml"),
+    url("chrome://browser/content/syncedtabs/sidebar.html"),
+    url("chrome://browser/content/places/places.xhtml"),
+    url("chrome://browser/content/downloads/contentAreaDownloadsView.xhtml"),
+    url("chrome://global/content/print.html"), url-prefix("about:reader?"),
+    url("chrome://global/content/reader/aboutReader.html") {
+    :root {
+      --signal-page-scheme: light;
+      --signal-page-radius: 4px;
+      --signal-page-canvas: light-dark(#f7fafc, #0e1823);
+      --signal-page-card: light-dark(#ffffff, #121d2a);
+      --signal-page-sidebar: light-dark(#eef4f7, #0e1823);
+      --signal-page-toolbar: light-dark(#f4f8fa, #121d2a);
+      --signal-page-field: light-dark(#ffffff, #0d1621);
+      --signal-page-ink: light-dark(#172b38, #e8f3f7);
+      --signal-page-soft-ink: light-dark(#405865, #a9bbcc);
+      --signal-page-border: light-dark(#adbfca, #314455);
+      --signal-page-field-border: light-dark(#768f9c, #50677c);
+      --signal-page-action-border: light-dark(#246c73, #559fa9);
+      --signal-page-accent: light-dark(#006975, #67e1e7);
+      --signal-page-accent-hover: light-dark(#005761, #83edf0);
+      --signal-page-accent-active: light-dark(#00474f, #a1f4f5);
+      --signal-page-hover: light-dark(#dfeaf0, #26394b);
+      --signal-page-active: light-dark(#cbdde6, #2b465b);
+      --signal-page-selected: light-dark(#d3e5ec, #1b2d3e);
+    }
+
+    /* Built-in tabs can inherit the scheme from the Firefox Color controls above them. */
+    @media (prefers-color-scheme: dark), -moz-pref("browser.theme.content-theme", 0) {
+      :root {
+        --signal-page-scheme: dark;
+      }
+    }
+
+    @media -moz-pref("browser.theme.content-theme", 1) {
+      :root {
+        --signal-page-scheme: light;
+      }
+    }
+
+    @media -moz-pref("extensions.activeThemeID", "{996cb933-69d6-4390-ba16-cec69851fade}") {
+      :root {
+        --signal-page-scheme: light;
+      }
+
+      @media (-moz-system-dark-theme) {
+        :root {
+          --signal-page-scheme: dark;
+        }
+      }
+    }
+  }
+
+  /* Where Firefox forwards theme metadata, match only the Signal variants. */
+  @-moz-document url-prefix("about:firefoxview"),
+    url("chrome://browser/content/sidebar/sidebar-bookmarks.html"),
+    url("chrome://browser/content/sidebar/sidebar-history.html"),
+    url("chrome://browser/content/sidebar/sidebar-syncedtabs.html"),
+    url("chrome://browser/content/sidebar/sidebar-opentabs.html"),
+    url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+    url("chrome://browser/content/places/historySidebar.xhtml"),
+    url("chrome://browser/content/syncedtabs/sidebar.html") {
+    :root[style*="--newtab-background-color: rgb(247, 250, 252)"] {
+      --signal-page-scheme: light;
+    }
+
+    :root[style*="--newtab-background-color: rgb(14, 24, 35)"] {
+      --signal-page-scheme: dark;
+    }
+
+    :root:is([style*="--newtab-background-color: rgb(247, 250, 253)"],
+      [style*="--newtab-background-color: rgb(247, 250, 252)"],
+      [style*="--newtab-background-color: rgb(14, 24, 35)"]) {
+      color-scheme: var(--signal-page-scheme) !important;
+      --fxview-background-color: var(--signal-page-canvas) !important;
+      --fxview-background-color-secondary: var(--signal-page-card) !important;
+      --fxview-text-primary-color: var(--signal-page-ink) !important;
+      --fxview-text-secondary-color: var(--signal-page-soft-ink) !important;
+      --fxview-text-color-hover: var(--signal-page-ink) !important;
+      --fxview-element-background-hover: var(--signal-page-hover) !important;
+      --fxview-element-background-active: var(--signal-page-active) !important;
+      --fxview-primary-action-background: var(--signal-page-accent) !important;
+      --fxview-border: var(--signal-page-border) !important;
+      --sidebar-box-background: var(--signal-page-sidebar) !important;
+      --sidebar-box-color: var(--signal-page-ink) !important;
+      --sidebar-box-border-color: var(--signal-page-border) !important;
+      --sidebar-background-color: var(--signal-page-sidebar) !important;
+      --sidebar-text-color: var(--signal-page-ink) !important;
+      --sidebar-border-color: var(--signal-page-border) !important;
+      --background-color-canvas: var(--signal-page-canvas) !important;
+      --background-color-box: var(--signal-page-card) !important;
+      --text-color: var(--signal-page-ink) !important;
+      --text-color-deemphasized: var(--signal-page-soft-ink) !important;
+      --border-color: var(--signal-page-border) !important;
+      --focus-outline-color: var(--signal-page-accent) !important;
+      --button-background-color-primary: var(--signal-page-selected) !important;
+      --button-text-color-primary: var(--signal-page-ink) !important;
+      --button-background-color-ghost-selected: var(--signal-page-selected) !important;
+      --button-background-color-ghost-hover: var(--signal-page-hover) !important;
+      --button-background-color-ghost-active: var(--signal-page-active) !important;
+      --tab-border-color-accent: light-dark(#246c73, #559fa9) !important;
+      --tab-border-color-selected: light-dark(#246c73, #559fa9) !important;
+      --tab-background-color-selected: var(--signal-page-selected) !important;
+      --tab-text-color-selected: var(--signal-page-ink) !important;
+      --button-border-radius: var(--signal-page-radius) !important;
+      --card-border-radius: var(--signal-page-radius) !important;
+      --card-border-radius-compact: var(--signal-page-radius) !important;
+      --input-background-color: var(--signal-page-field) !important;
+      --input-text-color: var(--signal-page-ink) !important;
+      --input-border-color: var(--signal-page-field-border) !important;
+      --input-border-radius: var(--signal-page-radius) !important;
+      --input-search-border-radius: var(--signal-page-radius) !important;
+      --popup-border-radius: var(--signal-page-radius) !important;
+      --panel-menuitem-border-radius: var(--signal-page-radius) !important;
+    }
+
+    :root:is([style*="--newtab-background-color: rgb(247, 250, 253)"],
+      [style*="--newtab-background-color: rgb(247, 250, 252)"],
+      [style*="--newtab-background-color: rgb(14, 24, 35)"])
+      :is(card-container, fxview-tab-row, opentabs-tab-row, sidebar-tab-row,
+        sidebar-bookmarks, sidebar-history, sidebar-syncedtabs, sidebar-opentabs) {
+      --border-radius-small: var(--signal-page-radius) !important;
+      --border-radius-medium: var(--signal-page-radius) !important;
+    }
+
+    :root:is([style*="--newtab-background-color: rgb(247, 250, 253)"],
+      [style*="--newtab-background-color: rgb(247, 250, 252)"],
+      [style*="--newtab-background-color: rgb(14, 24, 35)"]) sidebar-bookmarks {
+      /* This list uses the pill token for its bookmark and folder rows. */
+      --border-radius-circle: var(--signal-page-radius) !important;
+    }
+  }
+
+  /* These Firefox pages do not forward Signal's appearance marker. */
+  @-moz-document url("about:opentabs"), url-prefix("about:preferences"),
+    url-prefix("about:addons"), url("about:downloads"),
+    url("chrome://browser/content/places/places.xhtml"),
+    url("chrome://browser/content/downloads/contentAreaDownloadsView.xhtml"),
+    url("chrome://global/content/print.html") {
+    :root {
+      color-scheme: var(--signal-page-scheme) !important;
+      --background-color-canvas: var(--signal-page-canvas) !important;
+      --background-color-box: var(--signal-page-card) !important;
+      --text-color: var(--signal-page-ink) !important;
+      --text-color-deemphasized: var(--signal-page-soft-ink) !important;
+      --border-color: var(--signal-page-border) !important;
+      --border-color-interactive: var(--signal-page-field-border) !important;
+      --color-accent-primary: var(--signal-page-accent) !important;
+      --color-accent-primary-hover: var(--signal-page-accent-hover) !important;
+      --color-accent-primary-active: var(--signal-page-accent-active) !important;
+      --focus-outline-color: var(--signal-page-accent) !important;
+      --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+      --link-color: var(--signal-page-accent) !important;
+      --link-color-hover: var(--signal-page-accent-hover) !important;
+      --link-color-active: var(--signal-page-accent-active) !important;
+      --button-background-color: var(--signal-page-toolbar) !important;
+      --button-background-color-hover: var(--signal-page-hover) !important;
+      --button-background-color-active: var(--signal-page-active) !important;
+      --button-background-color-selected: var(--signal-page-selected) !important;
+      --button-border-color: var(--signal-page-action-border) !important;
+      --button-border-color-hover: var(--signal-page-action-border) !important;
+      --button-border-color-active: var(--signal-page-accent) !important;
+      --button-border-color-selected: var(--signal-page-action-border) !important;
+      --button-text-color: var(--signal-page-ink) !important;
+      --button-background-color-ghost: transparent !important;
+      --button-background-color-ghost-hover: var(--signal-page-hover) !important;
+      --button-background-color-ghost-active: var(--signal-page-active) !important;
+      --button-background-color-primary: var(--signal-page-accent) !important;
+      --button-background-color-primary-hover: var(--signal-page-accent-hover) !important;
+      --button-background-color-primary-active: var(--signal-page-accent-active) !important;
+      --button-text-color-primary: light-dark(#ffffff, #0d1621) !important;
+      --button-text-color-primary-hover: var(--button-text-color-primary) !important;
+      --button-text-color-primary-active: var(--button-text-color-primary) !important;
+      --button-border-radius: var(--signal-page-radius) !important;
+      --input-background-color: var(--signal-page-field) !important;
+      --input-text-color: var(--signal-page-ink) !important;
+      --input-border-color: var(--signal-page-field-border) !important;
+      --input-border-radius: var(--signal-page-radius) !important;
+      --input-search-border-radius: var(--signal-page-radius) !important;
+      --popup-border-radius: var(--signal-page-radius) !important;
+      --card-border-radius: var(--signal-page-radius) !important;
+      --card-border-radius-compact: var(--signal-page-radius) !important;
+      --dialog-border-radius: var(--signal-page-radius) !important;
+      --border-radius-small: var(--signal-page-radius) !important;
+      --border-radius-medium: var(--signal-page-radius) !important;
+    }
+
+    :is(input:is([type="text"], [type="search"], [type="number"], [type="url"]),
+      search-textbox, #searchFilter, .download-state .downloadButton) {
+      border-radius: var(--signal-page-radius) !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:preferences"), url-prefix("about:addons") {
+    moz-page-nav-button {
+      --page-nav-button-border-radius: var(--signal-page-radius) !important;
+      --page-nav-button-border-radius-focused: var(--signal-page-radius) !important;
+      --page-nav-button-background-color-hover: var(--signal-page-hover) !important;
+      --page-nav-button-background-color-active: var(--signal-page-active) !important;
+      --page-nav-button-background-color-selected: var(--signal-page-selected) !important;
+      --page-nav-button-text-color-hover: var(--signal-page-ink) !important;
+      --page-nav-button-text-color-active: var(--signal-page-ink) !important;
+      --page-nav-button-text-color-selected: var(--signal-page-ink) !important;
+      --page-nav-button-indicator-background-color: var(--signal-page-accent) !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:addons") {
+    /* For signed releases made before Firefox had a bundled Signal preview. */
+    addon-card:is(
+      [addon-id="{996cb933-69d6-4390-ba16-cec69851fade}"],
+      [addon-id="{c28a24f8-2473-4fa7-8cc2-a69da1946ec1}"],
+      [addon-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"]
+    ):not(:has(theme-preview .card-heading-image)) {
+      --signal-theme-preview: url("previews/auto.png");
+
+      &[addon-id="{c28a24f8-2473-4fa7-8cc2-a69da1946ec1}"] {
+        --signal-theme-preview: url("previews/light.png");
+      }
+
+      &[addon-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"] {
+        --signal-theme-preview: url("previews/dark.png");
+      }
+
+      & > moz-card.addon::before {
+        content: "";
+        flex: none;
+        inline-size: 100%;
+        aspect-ratio: 680 / 92;
+        background: center / cover no-repeat var(--signal-theme-preview);
+        border-block-end: var(--border-width) solid var(--border-color-deemphasized);
+      }
+    }
+
+    :is(moz-button, panel-item)::part(button),
+    button.tab-button {
+      border-radius: var(--signal-page-radius) !important;
+    }
+
+    button.tab-button:not(:disabled):hover {
+      background-color: var(--signal-page-hover) !important;
+    }
+
+    button.tab-button:not(:disabled):active {
+      background-color: var(--signal-page-active) !important;
+    }
+
+    button.tab-button[selected] {
+      color: var(--signal-page-accent) !important;
+      background-color: var(--signal-page-selected) !important;
+    }
+  }
+
+  @-moz-document url("about:opentabs") {
+    :root {
+      background: var(--signal-page-canvas) !important;
+    }
+  }
+
+  @-moz-document url-prefix("about:reader?"),
+    url("chrome://global/content/reader/aboutReader.html") {
+    #toolbar .reader-toolbar {
+      color-scheme: var(--signal-page-scheme) !important;
+      border-radius: var(--signal-page-radius) !important;
+      background-color: var(--signal-page-toolbar) !important;
+      color: var(--signal-page-ink) !important;
+      --main-foreground: var(--signal-page-ink) !important;
+      --icon-fill: var(--signal-page-ink) !important;
+      --icon-disabled-fill: color-mix(in srgb, var(--signal-page-ink) 40%, transparent) !important;
+      --toolbar-border: var(--signal-page-border) !important;
+      --toolbar-button-background-hover: var(--signal-page-hover) !important;
+      --toolbar-button-background-active: var(--signal-page-active) !important;
+      --toolbar-button-foreground-hover: var(--signal-page-ink) !important;
+      --toolbar-button-foreground-active: var(--signal-page-ink) !important;
+      --outline-focus-color: var(--signal-page-accent) !important;
+      --popup-background: var(--signal-page-card) !important;
+      --popup-border: var(--signal-page-border) !important;
+      --popup-foreground: var(--signal-page-ink) !important;
+    }
+
+    #toolbar .reader-toolbar :is(.toolbar-button, .dropdown-popup) {
+      border-radius: var(--signal-page-radius) !important;
+    }
+  }
+
+  /* PDF.js retains the document's original URL, so match its viewer markup. */
+  :root[mozdisallowselectionprint]:has(> head > link[href="resource://pdf.js/web/viewer.css"][rel="stylesheet"])
+    :is(#toolbarContainer, #findbar, #secondaryToolbar, #viewsManager) {
+    color-scheme: light !important;
+
+    @media (prefers-color-scheme: dark), -moz-pref("browser.theme.content-theme", 0) {
+      color-scheme: dark !important;
+    }
+
+    @media -moz-pref("browser.theme.content-theme", 1) {
+      color-scheme: light !important;
+    }
+
+    @media -moz-pref("extensions.activeThemeID", "{996cb933-69d6-4390-ba16-cec69851fade}") {
+      color-scheme: light !important;
+
+      @media (-moz-system-dark-theme) {
+        color-scheme: dark !important;
+      }
+    }
+
+    --main-color: light-dark(#172b38, #e8f3f7) !important;
+    --toolbar-bg-color: light-dark(#f4f8fa, #121d2a) !important;
+    --sidebar-toolbar-bg-color: var(--toolbar-bg-color) !important;
+    --toolbar-border-color: light-dark(#adbfca, #314455) !important;
+    --toolbar-icon-bg-color: var(--main-color) !important;
+    --toolbar-icon-hover-bg-color: var(--main-color) !important;
+    --button-hover-color: light-dark(#dfeaf0, #26394b) !important;
+    --toggled-btn-bg-color: light-dark(#d3e5ec, #1b2d3e) !important;
+    --toggled-btn-text-color: var(--main-color) !important;
+    --focus-outline-color: light-dark(#006975, #67e1e7) !important;
+    --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+    --button-border-radius: 4px !important;
+    --panel-menuitem-border-radius: 4px !important;
+    --field-color: var(--main-color) !important;
+    --field-bg-color: light-dark(#ffffff, #0d1621) !important;
+    --field-border-color: light-dark(#768f9c, #50677c) !important;
+    --doorhanger-bg-color: light-dark(#ffffff, #121d2a) !important;
+    --doorhanger-border-color: var(--toolbar-border-color) !important;
+
+    &#toolbarContainer {
+      background-color: var(--toolbar-bg-color) !important;
+    }
+
+    &:is(#findbar, #secondaryToolbar),
+    & :is(.toolbarButton, .toolbarField, .dropdownToolbarButton,
+      .doorHanger, .doorHangerRight, .popupMenu, #scaleSelect) {
+      border-radius: 4px !important;
+    }
+  }
+
+  /* Retain Firefox's private-window background, branding and indicator. */
+  @-moz-document url("about:privatebrowsing") {
+    html.private content-search-handoff-ui {
+      --content-search-handoff-ui-background-color: #1b2d3e !important;
+      --content-search-handoff-ui-color: #e8f3f7 !important;
+      --content-search-handoff-ui-fill: #e8f3f7 !important;
+      --content-search-handoff-ui-caret-color: #e8f3f7 !important;
+      --content-search-handoff-ui-border-radius: 4px !important;
+      --content-search-handoff-ui-unfocused-border-color: #559fa9 !important;
+      --content-search-handoff-ui-fakefocus-border-color: #67e1e7 !important;
+    }
+  }
+}

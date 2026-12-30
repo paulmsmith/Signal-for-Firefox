@@ -1,0 +1,190 @@
+@import url("signal-icons.css");
+@import url("signal-built-in.css");
+
+@media not (forced-colors) {
+  /* Keep Firefox controls consistent across the three Signal presets. */
+  :root:is(
+    [theme-effective-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"],
+    [theme-effective-id="{c28a24f8-2473-4fa7-8cc2-a69da1946ec1}"],
+    [theme-effective-id="{996cb933-69d6-4390-ba16-cec69851fade}"],
+    [theme-effective-id="FirefoxColor@mozilla.com"]:is(
+      [style*="--lwt-accent-color: rgb(11, 17, 26)"],
+      [style*="--lwt-accent-color: rgb(234, 240, 244)"],
+      [style*="--lwt-accent-color: rgb(38, 56, 71)"]
+    )
+  ) {
+    --signal-control-radius: 4px;
+    --border-radius-small: var(--signal-control-radius) !important;
+    --border-radius-medium: var(--signal-control-radius) !important;
+    --border-radius-large: var(--signal-control-radius) !important;
+    --border-radius-xlarge: var(--signal-control-radius) !important;
+    --toolbarbutton-border-radius: var(--signal-control-radius) !important;
+    --button-border-radius: var(--signal-control-radius) !important;
+    --input-border-radius: var(--signal-control-radius) !important;
+    --input-search-border-radius: var(--signal-control-radius) !important;
+    --popup-border-radius: var(--signal-control-radius) !important;
+    --panel-menuitem-border-radius: var(--signal-control-radius) !important;
+    --focus-outline-color: light-dark(#006975, #67E1E7) !important;
+
+    & #tabbrowser-tabs {
+      --tab-border-radius: var(--signal-control-radius) !important;
+      --tab-background-color-hover: var(--toolbarbutton-background-color-hover) !important;
+    }
+
+    & #tabbrowser-tabs :is(
+      .tab-background,
+      .tab-close-button,
+      .tab-group-label,
+      .tab-group-label-hover-highlight
+    ) {
+      border-radius: var(--signal-control-radius) !important;
+    }
+
+    & :is(.urlbar:not([in-page]), #searchbar) {
+      --urlbar-border-radius: var(--signal-control-radius) !important;
+      --urlbar-inner-border-radius: var(--signal-control-radius) !important;
+      --urlbarview-border-radius: var(--signal-control-radius) !important;
+      --urlbarview-background-color-hover: var(--toolbarbutton-background-color-hover) !important;
+    }
+
+    & :is(
+      #downloadsPanel .downloadButton,
+      findbar .findbar-find-previous,
+      findbar .findbar-find-next,
+      findbar .findbar-closebutton
+    ) {
+      border-radius: var(--signal-control-radius) !important;
+    }
+
+    & :is(#navigator-toolbox, #sidebar-main, #sidebar-box, panel[type="arrow"], .toolbar-menupopup, findbar) {
+      --button-background-color-ghost-hover: var(--toolbarbutton-background-color-hover) !important;
+      --button-background-color-ghost-active: var(--toolbarbutton-background-color-active) !important;
+    }
+
+    & #window-modal-dialog .dialogBox:not(.spotlightBox) {
+      --dialog-background-color: var(--panel-background-color);
+      --dialog-border-color: var(--panel-border-color);
+    }
+  }
+
+  /* Firefox Color supplies palette markers but does not set a content scheme. */
+  :root[theme-effective-id="FirefoxColor@mozilla.com"]:is(
+    [style*="--lwt-accent-color: rgb(11, 17, 26)"],
+    [style*="--lwt-accent-color: rgb(234, 240, 244)"],
+    [style*="--lwt-accent-color: rgb(38, 56, 71)"]
+  ) {
+    --signal-page-scheme: light;
+
+    &[style*="--lwt-accent-color: rgb(11, 17, 26)"] {
+      --signal-page-scheme: dark;
+    }
+
+    @media (-moz-system-dark-theme) {
+      &[style*="--lwt-accent-color: rgb(38, 56, 71)"] {
+        --signal-page-scheme: dark;
+      }
+    }
+
+    & #tabbrowser-tabpanels browser[primary]:not([remote]),
+    & .printSettingsBrowser,
+    &:has(.tabbrowser-tab[selected][image="chrome://global/skin/icons/pdf.svg"], #reader-mode-button[readeractive])
+      #tabbrowser-tabpanels browser[primary] {
+      color-scheme: var(--signal-page-scheme) !important;
+    }
+  }
+
+  /* The Signal Auto preset follows the OS appearance, independent of Firefox's page settings. */
+  :root[theme-effective-id="FirefoxColor@mozilla.com"][style*="--lwt-accent-color: rgb(38, 56, 71)"] {
+    color-scheme: var(--signal-scheme) !important;
+    --toolbar-color-scheme: var(--signal-scheme) !important;
+    --toolbox-background-repeat: no-repeat !important;
+    --toolbox-background-position: right top !important;
+    --toolbox-background-size: auto !important;
+
+    --signal-scheme: light;
+    --lwt-accent-color: #EAF0F4 !important;
+    --lwt-accent-color-inactive: #E6EDF2 !important;
+    --lwt-text-color: #405865 !important;
+    --toolbox-background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWQAAAAoCAYAAADJ9oCDAAABBUlEQVR42u3Yp24DQRiF0aD03nsPS09IegUGVt7DD2DuR4/BgNGVgaXEwPI50qddMGDA7ujXjI0BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMDpa7ab92D/Q3w/eGOiBYP1wHsitdmfYP+zxqoloMpqKpqOZaDaai+ajhWgxWoqWo5VoNVqL1qONaDPairZ7tBPtRnvRfnQQHUZH0XF0Ep1GZ6WHbo9VT1XPpZeq16q30nvVR+mz6qvqu9t5t4voMrqKrqObUqM8b6O76L7UrN77aZTX//xDf91PP3V6BpiQTcgmZGAU7jzdIQMAAAAAAAAAAAAAAAAAAAAAAAAAAIP1C7NkX3GkGaidAAAAAElFTkSuQmCC") !important;
+    --toolbox-background-color: #EAF0F4 !important;
+    --toolbox-background-color-inactive: #E6EDF2 !important;
+    --toolbox-text-color: #405865 !important;
+    --toolbox-text-color-inactive: #405865 !important;
+    --tab-background-color-selected: #D3E5EC !important;
+    --tab-text-color-selected: #172B38 !important;
+    --lwt-tab-line-color: #246C73 !important;
+    --toolbar-background-color: #F4F8FA !important;
+    --toolbar-text-color: #172B38 !important;
+    --chrome-content-separator-color: #ADBFCA !important;
+    --toolbar-field-background-color: #FFFFFF !important;
+    --toolbar-field-text-color: #172B38 !important;
+    --toolbar-field-border-color: #768F9C !important;
+    --toolbar-field-background-color-focus: #FFFFFF !important;
+    --toolbar-field-text-color-focus: #172B38 !important;
+    --toolbar-field-border-color-focus: #006975 !important;
+    --lwt-toolbar-field-highlight: #CCE2EA !important;
+    --lwt-toolbar-field-highlight-text: #172B38 !important;
+    --toolbarbutton-background-color-hover: #DFEAF0 !important;
+    --toolbarbutton-background-color-active: #CBDDE6 !important;
+    --panel-background-color: #F8FBFC !important;
+    --panel-text-color: #172B38 !important;
+    --panel-border-color: #ADBFCA !important;
+    --urlbarview-background-color-selected: #D3E5EC !important;
+    --urlbarview-text-color-selected: #172B38 !important;
+    --sidebar-background-color: #EEF4F7 !important;
+    --sidebar-text-color: #172B38 !important;
+    --sidebar-border-color: #ADBFCA !important;
+    --tabpanel-background-color: #F7FAFC !important;
+    --newtab-background-color: #F7FAFC !important;
+    --newtab-background-color-secondary: #FFFFFF !important;
+    --newtab-text-primary-color: #172B38 !important;
+
+    @media (-moz-system-dark-theme) {
+      --signal-scheme: dark;
+      --lwt-accent-color: #0B111A !important;
+      --lwt-accent-color-inactive: #0A1018 !important;
+      --lwt-text-color: #A9BBCC !important;
+      --toolbox-background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWQAAAAoCAYAAADJ9oCDAAAA/UlEQVR42u3YN2rEQBiG4W2cc85259w5J9hi8VV8g72vK1/DKlQMw1cI7C0WPQ+8oGJAU0jDzwwGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPTG1/fPyH7sH+j2gw8neSBYP50HcvOe8bR/2DNFs6G5qvnQQmgxtFS1HFoJrYbWqtZDG6HN0FZou2ontBvaC+1XHYQOQ0eh49BJ1WnorOqu6b7ooeix7anoueil6LXorei96KPtPHQRugxdVQ2brqtuQrdto+K5S31e//kP/XU/XRqnjCtgQjYhm5CBPtx5ukMGAAAAAAAAAAAAAAAAAAAAAAAAAAAm7BdXlxCbymmWRQAAAABJRU5ErkJggg==") !important;
+      --toolbox-background-color: #0B111A !important;
+      --toolbox-background-color-inactive: #0A1018 !important;
+      --toolbox-text-color: #A9BBCC !important;
+      --toolbox-text-color-inactive: #A9BBCC !important;
+      --tab-background-color-selected: #1B2D3E !important;
+      --tab-text-color-selected: #E8F3F7 !important;
+      --lwt-tab-line-color: #559FA9 !important;
+      --toolbar-background-color: #121D2A !important;
+      --toolbar-text-color: #E8F3F7 !important;
+      --chrome-content-separator-color: #314455 !important;
+      --toolbar-field-background-color: #0D1621 !important;
+      --toolbar-field-text-color: #E8F3F7 !important;
+      --toolbar-field-border-color: #50677C !important;
+      --toolbar-field-background-color-focus: #0D1621 !important;
+      --toolbar-field-text-color-focus: #E8F3F7 !important;
+      --toolbar-field-border-color-focus: #67E1E7 !important;
+      --lwt-toolbar-field-highlight: #244C60 !important;
+      --lwt-toolbar-field-highlight-text: #E8F3F7 !important;
+      --toolbarbutton-background-color-hover: #26394B !important;
+      --toolbarbutton-background-color-active: #2B465B !important;
+      --panel-background-color: #121D2A !important;
+      --panel-text-color: #E8F3F7 !important;
+      --panel-border-color: #314455 !important;
+      --urlbarview-background-color-selected: #203348 !important;
+      --urlbarview-text-color-selected: #E8F3F7 !important;
+      --sidebar-background-color: #0E1823 !important;
+      --sidebar-text-color: #E8F3F7 !important;
+      --sidebar-border-color: #314455 !important;
+      --tabpanel-background-color: #0E1823 !important;
+      --newtab-background-color: #0E1823 !important;
+      --newtab-background-color-secondary: #121D2A !important;
+      --newtab-text-primary-color: #E8F3F7 !important;
+    }
+
+    & #tabbrowser-tabs {
+      --tab-selected-color-scheme: var(--signal-scheme) !important;
+    }
+
+    & :is(#urlbar, #searchbar, #sidebar-box, #sidebar-main, panel) {
+      color-scheme: var(--signal-scheme) !important;
+    }
+  }
+}

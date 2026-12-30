@@ -1,0 +1,392 @@
+@import url("signal-built-in.css");
+
+@-moz-document url("about:newtab"), url("about:home") {
+  @media not (forced-colors) {
+    /* Firefox writes a distinct background colour for each Signal preset. */
+    :root[lwt-newtab]:is(
+      [style*="--newtab-background-color: rgb(247, 250, 253)"],
+      [style*="--newtab-background-color: rgb(247, 250, 252)"],
+      [style*="--newtab-background-color: rgb(14, 24, 35)"]
+    ) {
+      --signal-newtab-scheme: light;
+      --signal-radius: 4px;
+      --signal-page: light-dark(#F7FAFC, #0E1823);
+      --signal-card: light-dark(#FFFFFF, #121D2A);
+      --signal-panel: light-dark(#F8FBFC, #121D2A);
+      --signal-ink: light-dark(#172B38, #E8F3F7);
+      --signal-muted: light-dark(#405865, #A9BBCC);
+      --signal-border: light-dark(#ADBFCA, #314455);
+      --signal-field: light-dark(#FFFFFF, #0D1621);
+      --signal-field-border: light-dark(#768F9C, #50677C);
+      --signal-hover: light-dark(#DFEAF0, #26394B);
+      --signal-active: light-dark(#CBDDE6, #2B465B);
+      --signal-selected: light-dark(#D3E5EC, #203348);
+      --signal-primary: light-dark(#D3E5EC, #1B2D3E);
+      --signal-highlight: light-dark(#CCE2EA, #244C60);
+      --signal-accent: light-dark(#246C73, #559FA9);
+      --signal-focus: light-dark(#006975, #67E1E7);
+      --signal-shadow: 0 8px 24px color-mix(in srgb, #0B111A 22%, transparent);
+
+      &[style*="--newtab-background-color: rgb(14, 24, 35)"] {
+        --signal-newtab-scheme: dark;
+      }
+
+      @media (-moz-system-dark-theme) {
+        &[style*="--newtab-background-color: rgb(247, 250, 253)"] {
+          --signal-newtab-scheme: dark;
+        }
+      }
+
+      color-scheme: var(--signal-newtab-scheme) !important;
+      --text-color: var(--signal-ink) !important;
+      --newtab-background-color: var(--signal-page) !important;
+      --newtab-background-color-secondary: var(--signal-card) !important;
+      --newtab-background-card: var(--signal-card) !important;
+      --newtab-text-primary-color: var(--signal-ink) !important;
+      --newtab-text-secondary-color: var(--signal-muted) !important;
+      --newtab-text-secondary-text: var(--signal-muted) !important;
+      --focus-outline-color: var(--signal-focus) !important;
+      --focus-outline: var(--focus-outline-width) solid var(--focus-outline-color) !important;
+
+      /* New Tab search and its in-page suggestions. */
+      & .search-wrapper .urlbar[in-page] {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --input-background-color: var(--signal-field) !important;
+        --input-text-color: var(--signal-ink) !important;
+        --background-color-box: var(--signal-field) !important;
+        --toolbar-field-border-color-focus: var(--signal-focus) !important;
+        --lwt-toolbar-field-highlight: var(--signal-highlight) !important;
+        --lwt-toolbar-field-highlight-text: var(--signal-ink) !important;
+        --urlbar-border-radius: var(--signal-radius) !important;
+        --urlbarview-border-radius: var(--signal-radius) !important;
+        --urlbarview-row-border-radius: var(--signal-radius) !important;
+        --urlbarview-background-color-hover: var(--signal-hover) !important;
+        --urlbarview-background-color-selected: var(--signal-selected) !important;
+        --urlbarview-text-color-selected: var(--signal-ink) !important;
+        --urlbarview-action-button-background-color-hover: var(--signal-active) !important;
+
+        &[popover-open] {
+          --urlbar-background-color-focus: var(--signal-panel) !important;
+        }
+      }
+
+      & .search-wrapper content-search-handoff-ui {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --content-search-handoff-ui-border-radius: var(--signal-radius) !important;
+        --content-search-handoff-ui-background-color: var(--signal-field) !important;
+        --content-search-handoff-ui-fakefocus-border-color: var(--signal-focus) !important;
+        --content-search-handoff-ui-fakefocus-box-shadow-inner: var(--signal-highlight) !important;
+      }
+
+      & .search-wrapper .urlbar[variant-b]::before,
+      & .nova-outer-wrapper.search-has-own-row::after {
+        border-radius: var(--signal-radius) !important;
+      }
+
+      /* Customise launcher and the drawer's controls. */
+      & :is(.open-customization-button, .personalize-button, .customize-menu moz-button, .topsite-form moz-button, .section-follow moz-button, .section-context-menu moz-button) {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --button-border-radius: var(--signal-radius) !important;
+        --button-background-color-primary: var(--signal-primary) !important;
+        --button-background-color-primary-hover: var(--signal-hover) !important;
+        --button-background-color-primary-active: var(--signal-active) !important;
+        --button-background-color-primary-selected: var(--signal-active) !important;
+        --button-text-color-primary: var(--signal-ink) !important;
+        --button-text-color-primary-hover: var(--signal-ink) !important;
+        --button-text-color-primary-active: var(--signal-ink) !important;
+        --button-text-color-primary-selected: var(--signal-ink) !important;
+        --button-border-color-primary: var(--signal-accent) !important;
+        --button-border-color-primary-hover: var(--signal-accent) !important;
+        --button-border-color-primary-active: var(--signal-accent) !important;
+        --button-border-color-primary-selected: var(--signal-accent) !important;
+        --button-background-color-ghost-hover: var(--signal-hover) !important;
+        --button-background-color-ghost-active: var(--signal-active) !important;
+        --button-background-color-ghost-selected: var(--signal-selected) !important;
+        --button-text-color-ghost: var(--signal-ink) !important;
+        --button-text-color-ghost-hover: var(--signal-ink) !important;
+        --button-text-color-ghost-active: var(--signal-ink) !important;
+        --button-text-color-ghost-selected: var(--signal-ink) !important;
+        --button-icon-fill: currentColor !important;
+      }
+
+      & .open-customization-button::part(button) {
+        color-scheme: var(--signal-newtab-scheme) !important;
+      }
+
+      & .personalize-button {
+        border-radius: var(--signal-radius) !important;
+        background-color: var(--signal-primary) !important;
+        color: var(--signal-ink) !important;
+        --icon-color: currentColor;
+
+        &:hover {
+          background-color: var(--signal-hover) !important;
+        }
+
+        &:is(:active, :focus-visible) {
+          background-color: var(--signal-active) !important;
+        }
+      }
+
+      & .customize-menu[open] {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --customize-menu-bg: var(--signal-panel) !important;
+        border-radius: var(--signal-radius) !important;
+        box-shadow: var(--signal-shadow), inset 0 0 0 1px var(--signal-border) !important;
+        background-color: var(--signal-panel) !important;
+        color: var(--signal-ink) !important;
+      }
+
+      & .customize-menu .home-section .divider {
+        border-color: var(--signal-border) !important;
+      }
+
+      & .customize-menu :is(.subtitle, .wallpaper-subtitle) {
+        color: var(--signal-muted) !important;
+      }
+
+      & .customize-menu moz-box-button {
+        --box-border-radius: var(--signal-radius) !important;
+        --box-border-color: var(--signal-accent) !important;
+        --box-button-background-color: var(--signal-card) !important;
+        --box-button-background-color-hover: var(--signal-hover) !important;
+        --box-button-background-color-active: var(--signal-active) !important;
+        --box-button-text-color: var(--signal-ink) !important;
+        --box-button-text-color-hover: var(--signal-ink) !important;
+        --box-button-text-color-active: var(--signal-ink) !important;
+        --box-icon-fill: currentColor !important;
+      }
+
+      & .customize-menu .external-link {
+        color: var(--signal-accent) !important;
+        fill: currentColor !important;
+        border-radius: var(--signal-radius) !important;
+
+        &:is(:hover, :active) {
+          color: var(--signal-focus) !important;
+        }
+
+        &:focus-visible {
+          border-color: transparent !important;
+          outline: var(--focus-outline) !important;
+          outline-offset: 2px !important;
+          box-shadow: none !important;
+        }
+      }
+
+      & .customize-menu moz-select {
+        --select-border-radius: var(--signal-radius) !important;
+        --select-background-color: var(--signal-card) !important;
+        --select-background-color-hover: var(--signal-hover) !important;
+        --select-text-color: var(--signal-ink) !important;
+        --select-text-color-hover: var(--signal-ink) !important;
+        --select-border-color: var(--signal-field-border) !important;
+        --select-border-color-hover: var(--signal-accent) !important;
+        --button-background-color-selected: var(--signal-selected) !important;
+        --button-text-color-selected: var(--signal-ink) !important;
+        --button-border-color-selected: var(--signal-accent) !important;
+      }
+
+      & .customize-menu moz-toggle {
+        --toggle-border-radius: var(--signal-radius) !important;
+        --toggle-border-color: var(--signal-field-border) !important;
+        --toggle-background-color: var(--signal-card) !important;
+        --toggle-background-color-hover: var(--signal-hover) !important;
+        --toggle-background-color-active: var(--signal-active) !important;
+        --toggle-background-color-pressed: var(--signal-accent) !important;
+        --toggle-background-color-pressed-hover: var(--signal-focus) !important;
+        --toggle-background-color-pressed-active: var(--signal-focus) !important;
+        --toggle-dot-background-color-on-pressed: light-dark(#FFFFFF, #0B111A) !important;
+      }
+
+      & .customize-menu moz-checkbox {
+        --color-accent-primary: var(--signal-accent) !important;
+      }
+
+      & .customize-menu input[type="checkbox"] {
+        accent-color: var(--signal-accent) !important;
+      }
+
+      & .customize-menu theme-picker {
+        --border-radius-xlarge: calc(var(--signal-radius) - var(--visual-picker-item-border-width-checked, 2px)) !important;
+        --border-radius-small: var(--border-radius-xlarge) !important;
+        --border-color-selected: var(--signal-accent) !important;
+        --segmented-control-border-radius: var(--signal-radius) !important;
+        --segmented-control-border-color: var(--signal-border) !important;
+        --button-border-radius: var(--signal-radius) !important;
+        --button-background-color-ghost-hover: var(--signal-hover) !important;
+        --button-background-color-ghost-active: var(--signal-active) !important;
+        --button-background-color-ghost-selected: var(--signal-selected) !important;
+      }
+
+      & .customize-menu :is(.wallpaper-input, .theme-custom-color-picker) {
+        border-radius: var(--signal-radius) !important;
+
+        &:focus-visible {
+          outline-color: var(--signal-focus) !important;
+        }
+      }
+
+      & .customize-menu .wallpaper-input:is(:checked, .selected):not(.your-images-folder) {
+        box-shadow: inset 0 0 0 3px var(--signal-accent) !important;
+      }
+
+      & .customize-menu .wallpaper-input.your-images-folder.selected::after {
+        border-radius: var(--signal-radius) !important;
+        box-shadow: inset 0 0 0 2px var(--signal-panel), inset 0 0 0 5px var(--signal-accent) !important;
+      }
+
+      & .customize-menu .theme-custom-color-picker {
+        outline-color: var(--signal-accent) !important;
+
+        &:has(.wallpaper-input:focus-visible) {
+          outline-color: var(--signal-focus) !important;
+        }
+      }
+
+      /* Shortcut tile states, menus and the shortcut editor. */
+      & :is(.top-site-outer, .top-site-outer .tile) {
+        border-radius: var(--signal-radius) !important;
+      }
+
+      & .top-sites-list:not(.dnd-active) .top-site-outer:is(.active, :has(.top-site-inner:hover), :has(.top-site-inner :focus-visible)) .tile {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        background-color: var(--signal-hover) !important;
+        box-shadow: inset 0 0 0 1px var(--signal-border) !important;
+      }
+
+      & .top-site-outer .top-site-button:focus-visible .tile {
+        outline: var(--focus-outline) !important;
+      }
+
+      & .top-site-outer .context-menu-button {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        border-radius: var(--signal-radius) !important;
+        background-color: var(--signal-panel) !important;
+        color: var(--signal-ink) !important;
+        box-shadow: inset 0 0 0 1px var(--signal-border) !important;
+
+        &:hover {
+          background-color: var(--signal-hover) !important;
+        }
+
+        &:is(:active, [aria-expanded="true"]) {
+          background-color: var(--signal-selected) !important;
+        }
+      }
+
+      & .edit-topsites .modalOverlayOuter {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        background-color: var(--signal-panel) !important;
+        color: var(--signal-ink) !important;
+        border-radius: var(--signal-radius) !important;
+        border-color: var(--signal-border) !important;
+        box-shadow: var(--signal-shadow), inset 0 0 0 1px var(--signal-border) !important;
+      }
+
+      & .topsite-form .form-wrapper input[type="text"] {
+        border-radius: var(--signal-radius) !important;
+
+        &:not(:disabled) {
+          background-color: var(--signal-field) !important;
+          color: var(--signal-ink) !important;
+        }
+
+        &:not(:disabled, .invalid, .invalid *, [aria-invalid="true"]) {
+          border-color: var(--signal-field-border) !important;
+
+          &:focus {
+            border-color: var(--signal-focus) !important;
+          }
+        }
+      }
+
+      & .topsite-form input[type="checkbox"] + label::before {
+        border-radius: var(--signal-radius) !important;
+      }
+
+      & .topsite-form input[type="checkbox"]:checked:not(:disabled) + label::before {
+        background-color: var(--signal-accent) !important;
+        border-color: var(--signal-accent) !important;
+      }
+
+      /* Shared New Tab menus, including shortcut, story and widget actions. */
+      & :is(panel-list, .customize-menu moz-select) {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --panel-background-color: var(--signal-panel) !important;
+        --background-color-box: var(--signal-panel) !important;
+        --panel-border-color: var(--signal-border) !important;
+        --panel-border-radius: var(--signal-radius) !important;
+        --panel-menuitem-border-radius: var(--signal-radius) !important;
+        --panel-separator-color: var(--signal-border) !important;
+        --panel-list-background-color: var(--signal-panel) !important;
+        --panel-list-text-color: var(--signal-ink) !important;
+        --panel-list-border-color: var(--signal-border) !important;
+        --panel-list-border-radius: var(--signal-radius) !important;
+        --panel-list-box-shadow: var(--signal-shadow) !important;
+      }
+
+      & :is(panel-item, .customize-menu moz-select) {
+        --panel-item-button-border-radius: var(--signal-radius) !important;
+        --button-background-color-menu-hover: var(--signal-hover) !important;
+        --button-background-color-menu-active: var(--signal-selected) !important;
+        --button-text-color-menu-hover: var(--signal-ink) !important;
+        --button-text-color-menu-active: var(--signal-ink) !important;
+      }
+
+      & .context-menu {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        border-radius: var(--signal-radius) !important;
+        background-color: var(--signal-panel) !important;
+        color: var(--signal-ink) !important;
+        border-color: var(--signal-border) !important;
+        box-shadow: var(--signal-shadow) !important;
+
+        & > ul > li > :is(a, button) {
+          border-radius: var(--signal-radius) !important;
+
+          &:is(:hover, :focus-visible) {
+            background-color: var(--signal-hover) !important;
+          }
+
+          &:focus-visible {
+            outline: var(--focus-outline) !important;
+            outline-offset: -2px !important;
+          }
+
+          &:active {
+            background-color: var(--signal-selected) !important;
+          }
+        }
+      }
+
+      /* Optional widgets and stories when enabled. */
+      & .widget-wrapper > moz-widget {
+        color-scheme: var(--signal-newtab-scheme) !important;
+        --card-background-color: var(--signal-card) !important;
+        --card-border: 1px solid var(--signal-border) !important;
+        --card-border-radius: var(--signal-radius) !important;
+        --card-box-shadow: none !important;
+        --card-box-shadow-hover: 0 0 0 1px var(--signal-accent) !important;
+      }
+
+      & :is(.ds-card-grid .ds-card, .ds-section-grid .ds-card.sections-card-ui) {
+        border-radius: var(--signal-radius) !important;
+        background-color: var(--signal-card) !important;
+        box-shadow: inset 0 0 0 1px var(--signal-border) !important;
+
+        &:focus-within {
+          box-shadow: inset 0 0 0 1px var(--signal-accent) !important;
+        }
+
+        & :is(.ds-card-link, .context-menu-button) {
+          border-radius: var(--signal-radius) !important;
+        }
+
+        &:not(.ds-spoc-rectangle) :is(.img-wrapper, .ds-image img) {
+          border-radius: var(--signal-radius) !important;
+        }
+      }
+    }
+  }
+}

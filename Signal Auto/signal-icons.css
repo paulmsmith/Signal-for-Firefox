@@ -1,0 +1,55 @@
+@media not (forced-colors) {
+  :root:is(
+    [theme-effective-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"],
+    [theme-effective-id="{c28a24f8-2473-4fa7-8cc2-a69da1946ec1}"],
+    [theme-effective-id="{996cb933-69d6-4390-ba16-cec69851fade}"],
+    [theme-effective-id="FirefoxColor@mozilla.com"]:is(
+      [style*="--lwt-accent-color: rgb(11, 17, 26)"],
+      [style*="--lwt-accent-color: rgb(234, 240, 244)"],
+      [style*="--lwt-accent-color: rgb(38, 56, 71)"]
+    )
+  ) {
+    /* Keep each icon's luminance detail and alpha with a muted teal-grey tint. */
+    --signal-icon-tint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E\
+      %3Cfilter id='teal' color-interpolation-filters='sRGB'%3E\
+      %3CfeColorMatrix values='\
+        0.04252 0.14304 0.01444 0 0.27843\
+        0.03585 0.12060 0.01217 0 0.37647\
+        0.03585 0.12060 0.01217 0 0.39216\
+        0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#teal");
+    --signal-icon-tint-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E\
+      %3Cfilter id='teal' color-interpolation-filters='sRGB'%3E\
+      %3CfeColorMatrix values='\
+        0.06420 0.21596 0.02180 0 0.46667\
+        0.05002 0.16828 0.01699 0 0.58431\
+        0.04752 0.15987 0.01614 0 0.60392\
+        0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#teal");
+
+    &:is(
+      [theme-effective-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"],
+      [theme-effective-id="FirefoxColor@mozilla.com"][style*="--lwt-accent-color: rgb(11, 17, 26)"]
+    ) {
+      --signal-icon-tint: var(--signal-icon-tint-dark);
+    }
+
+    @media (-moz-system-dark-theme) {
+      &:is(
+        [theme-effective-id="{996cb933-69d6-4390-ba16-cec69851fade}"],
+        [theme-effective-id="FirefoxColor@mozilla.com"][style*="--lwt-accent-color: rgb(38, 56, 71)"]
+      ) {
+        --signal-icon-tint: var(--signal-icon-tint-dark);
+      }
+    }
+
+    & :is(#PlacesToolbarItems, #panelMenu_bookmarksMenu)
+      toolbarbutton.bookmark-item[scheme] > .toolbarbutton-icon,
+    & :is(#PlacesToolbarItems, #PlacesChevronPopup, #bookmarksMenuPopup, #BMB_bookmarksPopup)
+      menuitem.bookmark-item.menuitem-with-favicon > .menu-icon,
+    /* Filter the logo separately from its badge and attention dot. */
+    & .webextension-browser-action > .toolbarbutton-icon,
+    & .webextension-browser-action > .toolbarbutton-badge-stack > .toolbarbutton-icon,
+    & .unified-extensions-item .unified-extensions-item-icon {
+      filter: var(--signal-icon-tint) !important;
+    }
+  }
+}

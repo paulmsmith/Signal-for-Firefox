@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Signal Light",
+  "version": "1.2.1",
+  "description": "A minimal light theme with mist blue, cool slate and fine teal details.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{c28a24f8-2473-4fa7-8cc2-a69da1946ec1}",
+      "strict_min_version": "157.0"
+    }
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/signal-light-trace.png"
+    },
+    "colors": {
+      "frame": "#EAF0F4",
+      "frame_inactive": "#E6EDF2",
+      "tab_background_text": "#405865",
+      "tab_selected": "#D3E5EC",
+      "tab_text": "#172B38",
+      "tab_line": "#246C73",
+      "toolbar": "#F4F8FA",
+      "toolbar_text": "#172B38",
+      "toolbar_bottom_separator": "#ADBFCA",
+      "toolbar_field": "#FFFFFF",
+      "toolbar_field_text": "#172B38",
+      "toolbar_field_border": "#768F9C",
+      "toolbar_field_focus": "#FFFFFF",
+      "toolbar_field_text_focus": "#172B38",
+      "toolbar_field_border_focus": "#006975",
+      "toolbar_field_highlight": "#CCE2EA",
+      "toolbar_field_highlight_text": "#172B38",
+      "button_background_hover": "#DFEAF0",
+      "button_background_active": "#CBDDE6",
+      "popup": "#F8FBFC",
+      "popup_text": "#172B38",
+      "popup_border": "#ADBFCA",
+      "popup_highlight": "#D3E5EC",
+      "popup_highlight_text": "#172B38",
+      "sidebar": "#EEF4F7",
+      "sidebar_text": "#172B38",
+      "sidebar_border": "#ADBFCA",
+      "ntp_background": "#F7FAFC",
+      "ntp_card_background": "#FFFFFF",
+      "ntp_text": "#172B38"
+    },
+    "properties": {
+      "backgrounds_area": "top_toolbars",
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Signal Dark",
+  "version": "1.2.1",
+  "description": "A minimal dark theme with midnight navy, slate panels and fine cyan details.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{e34df5bd-34ac-431d-968c-a4b28deb8746}",
+      "strict_min_version": "157.0"
+    }
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/signal-trace.png"
+    },
+    "colors": {
+      "frame": "#0B111A",
+      "frame_inactive": "#0A1018",
+      "tab_background_text": "#A9BBCC",
+      "tab_selected": "#1B2D3E",
+      "tab_text": "#E8F3F7",
+      "tab_line": "#559FA9",
+      "toolbar": "#121D2A",
+      "toolbar_text": "#E8F3F7",
+      "toolbar_bottom_separator": "#314455",
+      "toolbar_field": "#0D1621",
+      "toolbar_field_text": "#E8F3F7",
+      "toolbar_field_border": "#50677C",
+      "toolbar_field_focus": "#0D1621",
+      "toolbar_field_text_focus": "#E8F3F7",
+      "toolbar_field_border_focus": "#67E1E7",
+      "toolbar_field_highlight": "#244C60",
+      "toolbar_field_highlight_text": "#E8F3F7",
+      "button_background_hover": "#26394B",
+      "button_background_active": "#2B465B",
+      "popup": "#121D2A",
+      "popup_text": "#E8F3F7",
+      "popup_border": "#314455",
+      "popup_highlight": "#203348",
+      "popup_highlight_text": "#E8F3F7",
+      "sidebar": "#0E1823",
+      "sidebar_text": "#E8F3F7",
+      "sidebar_border": "#314455",
+      "ntp_background": "#0E1823",
+      "ntp_card_background": "#121D2A",
+      "ntp_text": "#E8F3F7"
+    },
+    "properties": {
+      "backgrounds_area": "top_toolbars",
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}
