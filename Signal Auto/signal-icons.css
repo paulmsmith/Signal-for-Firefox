@@ -24,12 +24,22 @@
         0.05002 0.16828 0.01699 0 0.58431\
         0.04752 0.15987 0.01614 0 0.60392\
         0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#teal");
+    /* Keep 80% of the photo's original colour and mix in a little teal. */
+    --signal-avatar-tint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E\
+      %3Cfilter id='avatar' color-interpolation-filters='sRGB'%3E\
+      %3CfeColorMatrix values='\
+        0.81067 0.03590 0.00362 0 0.07451\
+        0.00859 0.82889 0.00292 0 0.09608\
+        0.00834 0.02805 0.80283 0 0.09961\
+        0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#avatar");
+    --signal-download-ready: #006975;
 
     &:is(
       [theme-effective-id="{e34df5bd-34ac-431d-968c-a4b28deb8746}"],
       [theme-effective-id="FirefoxColor@mozilla.com"][style*="--lwt-accent-color: rgb(11, 17, 26)"]
     ) {
       --signal-icon-tint: var(--signal-icon-tint-dark);
+      --signal-download-ready: #67e1e7;
     }
 
     @media (-moz-system-dark-theme) {
@@ -38,6 +48,7 @@
         [theme-effective-id="FirefoxColor@mozilla.com"][style*="--lwt-accent-color: rgb(38, 56, 71)"]
       ) {
         --signal-icon-tint: var(--signal-icon-tint-dark);
+        --signal-download-ready: #67e1e7;
       }
     }
 
@@ -45,11 +56,24 @@
       toolbarbutton.bookmark-item[scheme] > .toolbarbutton-icon,
     & :is(#PlacesToolbarItems, #PlacesChevronPopup, #bookmarksMenuPopup, #BMB_bookmarksPopup)
       menuitem.bookmark-item.menuitem-with-favicon > .menu-icon,
-    /* Filter the logo separately from its badge and attention dot. */
+    /* Filter the images separately from their badges and indicators. */
     & .webextension-browser-action > .toolbarbutton-icon,
     & .webextension-browser-action > .toolbarbutton-badge-stack > .toolbarbutton-icon,
-    & .unified-extensions-item .unified-extensions-item-icon {
+    & .unified-extensions-item .unified-extensions-item-icon,
+    & #downloads-button:not([attention="success"]) #downloads-indicator-icon,
+    & #downloadsPanel #downloadsListBox > richlistitem:not([verdict]) > .downloadMainArea > .downloadTypeIcon,
+    & #downloadsPanel #downloadsSummary > .downloadTypeIcon {
       filter: var(--signal-icon-tint) !important;
+    }
+
+    & #fxa-toolbar-menu-button :is(#fxa-avatar-image, .toolbarbutton-icon),
+    & #PanelUI-fxa-menu-manage-account-button > .fxa-menu-manage-account-avatar {
+      filter: var(--signal-avatar-tint) !important;
+    }
+
+    /* Use a stronger teal for a completed download. The progress ring keeps its own colour. */
+    & #downloads-button :is(#downloads-indicator-icon, #downloads-indicator-finish-image) {
+      --toolbarbutton-icon-fill-attention: var(--signal-download-ready) !important;
     }
   }
 }
