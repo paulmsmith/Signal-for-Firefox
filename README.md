@@ -10,6 +10,8 @@ Signal is a minimal theme for desktop Firefox, with cool colours and a fine inst
 
 ## Install
 
+[Install Signal Auto from Firefox Add-ons](https://addons.mozilla.org/en-GB/firefox/addon/signal-auto/)
+
 1. Download the [latest Signal bundle](https://github.com/paulmsmith/signal-for-firefox/releases/latest) and unzip it.
 2. In Firefox 157 or later, open `about:addons`, select the gear and choose **Install Add-on From File**. Pick a signed `.xpi` from the `Themes` folder. Repeat for any other variant you want to keep installed.
 3. Under **Themes**, select **Enable** next to the variant you want to use. You can switch between installed variants from this list.
