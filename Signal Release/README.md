@@ -12,13 +12,13 @@ The native themes target Firefox 157 or later. The optional profile styles were 
 
 ## Add the 4 px corners and soft teal icons
 
-The themes install the colours and header artwork. Version 1.2.1 also includes native thumbnails in **Themes**. Firefox loads the corner shapes, soft teal bookmark and extension icons, detailed built-in page styling, and thumbnails for Signal 1.2.0 from a separate profile folder.
+The themes install the colours and header artwork. Version 1.2.1 also includes native thumbnails in **Themes**. Firefox loads the 4 px corners, icon tint, detailed built-in page styling, and thumbnails for Signal 1.2.0 from a separate profile folder.
 
 1. Unzip **Signal Profile Styles.zip**. In Firefox, open `about:support` and use **Show in Finder** or **Open Folder** next to **Profile Folder**.
 2. If your profile has no `chrome` folder, copy the supplied `chrome` folder into it. If you already have a `chrome` folder, copy the supplied folder inside it and rename the copy to `signal`. Add `@import url("signal/userChrome.css");` at the top of your own `userChrome.css`, and `@import url("signal/userContent.css");` at the top of your own `userContent.css`. Create either file if you need it.
 3. Open `about:config` and set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`. Restart Firefox.
 
-The teal tint applies to the bookmarks bar, Firefox's bookmark menus, and extension buttons and menus. The bookmark sidebar keeps its original favicons. Extension badges and notification indicators still use their own colours. To remove the extra styling, remove the files or imports you added and restart Firefox. [Mozilla's profile CSS guide](https://support.mozilla.org/en-US/kb/contributors-guide-firefox-advanced-customization)
+The soft teal tint applies to bookmark favicons in the toolbar and menus, extension icons, and ordinary icons in the Downloads toolbar and panel. The Firefox account avatar has a lighter tint so more of the original photo shows through. A stronger teal marks new completed downloads. The progress ring, warning colours and status badges use Firefox's own styling. To remove the extra styling, remove the files or imports you added and restart Firefox. [Mozilla's profile CSS guide](https://support.mozilla.org/en-US/kb/contributors-guide-firefox-advanced-customization)
 
 ## Prepare a release
 
